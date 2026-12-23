@@ -48,3 +48,11 @@
 		transform: translateY(-10px);
 	}
 }
+
+// Second half of a section change (see "Exit on scroll" in index.scss)
+@keyframes section-exit {
+	to {
+		opacity: 0;
+		transform: translateY(-48px);
+	}
+}

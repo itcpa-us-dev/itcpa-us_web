@@ -15,17 +15,24 @@ const NavMenu = () => {
 
 	const close = () => dispatch(setHeadbarState(false));
 
-	// Lock page scroll while the menu is open; close on Escape
+	// Lock page scroll while the menu is open; close on Escape, or when the window
+	// grows past 1280px, where the button that closes it disappears
 	useEffect(() => {
 		const previous = document.body.style.overflow;
 		document.body.style.overflow = 'hidden';
 		const onKey = (e: KeyboardEvent) => {
-			if (e.key === 'Escape') dispatch(setHeadbarState(false));
+			if (e.key !== 'Escape') return;
+			dispatch(setHeadbarState(false));
+			document.querySelector<HTMLElement>('[aria-controls="nav-menu"]')?.focus();
 		};
+		const wide = window.matchMedia('(min-width: 1280px)');
+		const onWide = () => dispatch(setHeadbarState(false));
+		wide.addEventListener('change', onWide);
 		document.addEventListener('keydown', onKey);
 		return () => {
 			document.body.style.overflow = previous;
 			document.removeEventListener('keydown', onKey);
+			wide.removeEventListener('change', onWide);
 		};
 	}, [dispatch]);
 

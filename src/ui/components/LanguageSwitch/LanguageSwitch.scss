@@ -45,10 +45,10 @@
 			transition: all linear 250ms;
 			&--selected {
 				& .language-switch__dropdown__item__label {
-					color: var(--text-citron);
+					color: var(--text-accent);
 				}
 				& .language-switch__dropdown__item__icon {
-					background-color: var(--text-citron);
+					background-color: var(--text-accent);
 				}
 			}
 			&__label {

@@ -40,6 +40,7 @@
 		gap: clamp(16px, 2vw, 32px);
 		font-size: 13px;
 		letter-spacing: 0.04em;
+		white-space: nowrap;
 		&__item {
 			list-style: none;
 			color: hsl(var(--muted-foreground));
@@ -101,6 +102,13 @@
 		display: none;
 	}
 
+	// Vietnamese labels need the room on small laptops
+	@include respond-down-to('2xl') {
+		&__logo__text.navbar__logo__text--3 {
+			display: none;
+		}
+	}
+
 	// Below 1280px the links move into the menu
 	@include respond-down-to('xl') {
 		&__list {
@@ -114,9 +122,6 @@
 
 	// Phones: the mobile bottom bar carries "Call" and "Book", and Login lives in the menu
 	@include respond-down-to('md') {
-		&__logo__text.navbar__logo__text--3 {
-			display: none;
-		}
 		&__actions {
 			gap: 8px;
 		}

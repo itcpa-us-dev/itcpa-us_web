@@ -2,7 +2,8 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
 	theme: localStorage.getItem('theme') || 'light',
-	language: localStorage.getItem('language') || 'en',
+	// First visit: follow the browser's language
+	language: localStorage.getItem('language') || (navigator.language.startsWith('vi') ? 'vn' : 'en'),
 };
 
 const themeSlice = createSlice({

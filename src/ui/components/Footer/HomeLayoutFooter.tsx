@@ -3,6 +3,13 @@ import './Footer.scss';
 import '../../../pages/Home/Home.scss';
 import { pageData, firmPhone, firmEmail } from '../../../data';
 import { useReveal } from '../../../utils/Reveal';
+import { scrollTo } from '../../../utils/Scroll';
+
+/** Same glide as the top menu; "/" (Home) goes to the top of this page */
+const glide = (href: string) => (e: React.MouseEvent) => {
+	e.preventDefault();
+	scrollTo(href === '/' ? '#hero' : href);
+};
 
 const HomeLayoutFooter = () => {
 	const language = useAppSelector((state) => state.theme.language);
@@ -39,7 +46,9 @@ const HomeLayoutFooter = () => {
 					<ul>
 						{footerData.services.map((service) => (
 							<li key={service}>
-								<a href="#services">{service}</a>
+								<a href="#services" onClick={glide('#services')}>
+									{service}
+								</a>
 							</li>
 						))}
 					</ul>
@@ -55,7 +64,9 @@ const HomeLayoutFooter = () => {
 					<ul>
 						{footerData.navigation.map((navItem) => (
 							<li key={navItem.href}>
-								<a href={navItem.href}>{navItem.label}</a>
+								<a href={navItem.href} onClick={glide(navItem.href)}>
+									{navItem.label}
+								</a>
 							</li>
 						))}
 						{legalLinks.map((link) => (

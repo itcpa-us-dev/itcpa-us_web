@@ -23,15 +23,19 @@ const Contact = () => {
 	const [topic, setTopic] = useState<string | null>(null);
 	const [status, setStatus] = useState<Status>('idle');
 	const messageRef = useRef<HTMLTextAreaElement>(null);
+	const lastPrefill = useRef('');
 	const focusTimer = useRef<number | undefined>(undefined);
 
 	useEffect(() => () => window.clearTimeout(focusTimer.current), []);
 
 	// A button elsewhere on the page ("Ask about this service") sent us here with a topic.
-	// Put it in the message box, then (once the scroll has finished) place the cursor after it.
+	// Put it at the top of the message box (replacing an earlier topic, never the visitor's own words), then (once the scroll has finished) place the cursor after it.
 	useEffect(() => {
 		if (!prefill) return;
-		setMessage(`${prefill}\n\n`);
+		const intro = `${prefill}\n\n`;
+		const previous = lastPrefill.current;
+		lastPrefill.current = intro;
+		setMessage((m) => intro + (previous && m.startsWith(previous) ? m.slice(previous.length) : m));
 		setStatus('idle');
 		dispatch(setContactPrefill(null));
 		window.clearTimeout(focusTimer.current);
@@ -43,6 +47,7 @@ const Contact = () => {
 		}, 650);
 	}, [prefill, dispatch]);
 
+	// Inputs drop leading spaces, so a blank answer stays empty and the browser's "required" message shows
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
 		if (status === 'sending') return;
@@ -179,7 +184,7 @@ const Contact = () => {
 								autoComplete="name"
 								className="font-heading"
 								value={fullName}
-								onChange={(e) => setFullName(e.target.value)}
+								onChange={(e) => setFullName(e.target.value.trimStart())}
 								placeholder={nameField.placeholder}
 								required
 							/>
@@ -196,7 +201,7 @@ const Contact = () => {
 								inputMode="email"
 								className="font-heading"
 								value={email}
-								onChange={(e) => setEmail(e.target.value)}
+								onChange={(e) => setEmail(e.target.value.trimStart())}
 								placeholder={emailField.placeholder}
 								required
 							/>
@@ -213,7 +218,7 @@ const Contact = () => {
 							rows={5}
 							className="font-heading"
 							value={message}
-							onChange={(e) => setMessage(e.target.value)}
+							onChange={(e) => setMessage(e.target.value.trimStart())}
 							placeholder={messageField.placeholder}
 							aria-describedby="contact-privacy-note"
 							required

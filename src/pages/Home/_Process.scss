@@ -26,8 +26,7 @@
 			font-size: 40px;
 			font-weight: 700;
 			line-height: 1;
-			color: var(--text-obsidian);
-			opacity: 0.18;
+			color: hsl(var(--muted-foreground));
 		}
 		&__icon {
 			display: flex;

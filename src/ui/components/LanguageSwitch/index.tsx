@@ -50,7 +50,6 @@ const LanguageSwitch = ({ id, className }: LanguageSwitchProps): JSX.Element => 
 				className="font-mono language-switch border border--graphite"
 				title={label}
 				aria-label={label}
-				aria-haspopup="listbox"
 				aria-expanded={isDropdownOpen}
 				onClick={() => setIsDropdownOpen(!isDropdownOpen)}>
 				<Icon className="language-switch__icon" name="globe" size="small" />
@@ -59,15 +58,14 @@ const LanguageSwitch = ({ id, className }: LanguageSwitchProps): JSX.Element => 
 				</span>
 			</button>
 			<ul
-				role="listbox"
 				aria-label={label}
 				className={`flex border border--graphite flex-column absolute font-mono language-switch__dropdown ${isDropdownOpen ? 'language-switch__dropdown--shown' : ''}`}>
 				{languages.map((lang) => (
-					<li key={lang.code} role="none">
+					<li key={lang.code}>
 						<button
 							type="button"
-							role="option"
-							aria-selected={language === lang.code}
+							lang={lang.code === 'vn' ? 'vi' : lang.code}
+							aria-current={language === lang.code}
 							className={`flex flex-row language-switch__dropdown__item ${language === lang.code ? 'language-switch__dropdown__item--selected' : ''}`}
 							onClick={() => choose(lang.code)}>
 							<span className="language-switch__dropdown__item__label">

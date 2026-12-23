@@ -1,12 +1,15 @@
 import './Home.scss';
+import { useState } from 'react';
 import { pageData, states, firmPhone } from '../../data';
 import { useAppSelector } from '../../store';
 import Icon from '../../ui/components/Icon';
+import MotionToggle from '../../ui/components/MotionToggle';
 import HERO_IMAGE from '../../assets/images/background_2.webp';
 import { scrollTo } from '../../utils/Scroll';
 import { useReveal } from '../../utils/Reveal';
 
 const Hero = () => {
+	const [paused, setPaused] = useState(false);
 	const { ref, inView } = useReveal();
 	const language = useAppSelector((state) => state.theme.language);
 	const heroData = (language === 'vn' ? pageData.vn : pageData.en).hero;
@@ -81,12 +84,14 @@ const Hero = () => {
 							{language === 'vn' ? 'Tiểu Bang Phục Vụ' : 'States Served'}
 						</p>
 						<div className="hero__states__window" aria-hidden="true">
-							<div className="hero__states__list">
+							<div
+								className={`hero__states__list ${paused ? 'hero__states__list--paused' : ''}`}>
 								{[...states, ...states].map((state, index) => (
 									<span key={`state-${state.abbreviation}-${index}`}>{state.name}</span>
 								))}
 							</div>
 						</div>
+						<MotionToggle paused={paused} onToggle={() => setPaused(!paused)} />
 						<p className="font-mono hero__states__summary">{heroData.statesSummary}</p>
 					</div>
 				</div>

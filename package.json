@@ -10,7 +10,7 @@
 		"postbuild": "node scripts/prerender.mjs dist",
 		"lint": "eslint .",
 		"preview": "vite preview",
-		"deploy": "bash ./scripts/deploy-main.sh"
+		"deploy": "node scripts/deploy.mjs"
 	},
 	"dependencies": {
 		"@emailjs/browser": "^4.4.1",

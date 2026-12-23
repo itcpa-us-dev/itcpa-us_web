@@ -15,15 +15,17 @@ const HomeLayout: React.FC<unknown> = () => {
 
 	return (
 		<div className="flex flex-column relative home-layout" data-theme={theme}>
-			<a className="skip-link" href="#main">
+			<a className="skip-link" href="#main" inert={headbarOpen}>
 				{labels.skipToContent}
 			</a>
 			<HomeLayoutHeader />
-			<main id="main" className="home-layout__main" tabIndex={-1}>
+			<main id="main" className="home-layout__main" tabIndex={-1} inert={headbarOpen}>
 				<Outlet />
 			</main>
-			<HomeLayoutFooter />
-			<StickyCta />
+			<div inert={headbarOpen}>
+				<HomeLayoutFooter />
+				<StickyCta />
+			</div>
 			{headbarOpen && <NavMenu />}
 		</div>
 	);

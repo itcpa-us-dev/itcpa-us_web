@@ -59,7 +59,7 @@ const Pricing = () => {
 				))}
 			</div>
 
-			<ul className="pricing__tiers" aria-live="polite">
+			<ul className="pricing__tiers">
 				{tiers.map((tier, i) => (
 					<li
 						key={tier.id}

@@ -42,8 +42,6 @@ const Insights = () => {
 						className="reveal"
 						title={item.title}
 						category={item.category}
-						readTime={item.readTime}
-						complexity={item.complexity}
 						summary={item.summary}
 						ctaLabel={insights.askCta}
 						onCta={() => goToContact(`${insights.askPrefill}${item.title}`)}

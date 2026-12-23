@@ -21,7 +21,7 @@ const pageData = {
 			services: 'Dịch Vụ',
 			pricing: 'Bảng Giá',
 			about: 'Về Chúng Tôi',
-			insights: 'Tin Tức',
+			insights: 'Chủ Đề Thuế',
 			contact: 'Liên Hệ',
 		},
 		hero: {
@@ -252,7 +252,7 @@ const pageData = {
 			],
 		},
 		pricing: {
-			label: 'Sự Minh Bạch Đã Được Kiểm Chứng',
+			label: 'Bảng Giá',
 			title1: 'Tài Chính',
 			title2: 'Minh Bạch,',
 			title3: 'Linh Hoạt.',
@@ -472,52 +472,40 @@ const pageData = {
 		insights: {
 			askCta: 'Hỏi Chúng Tôi Về Chủ Đề Này',
 			askPrefill: 'Tôi muốn trao đổi về: ',
-			label: 'Kho Kiến Thức',
-			title1: 'Phân Tích Kỹ Thuật,',
-			title2: 'Về Khía Cạnh Thuế.',
+			label: 'Chủ đề thường gặp',
+			title1: 'Chủ Đề Thuế',
+			title2: 'Chúng Tôi Hỗ Trợ.',
 			description:
-				'Phân tích chuyên sâu về chiến lược thuế, tuân thủ và cấu trúc tài chính. Khẳng định uy tín nhờ chuyên môn sâu rộng.',
+				'Những vấn đề thuế chúng tôi có thể cùng bạn giải quyết. Chọn một chủ đề để bắt đầu trao đổi.',
 			items: [
 				{
 					id: 'tax-article-001',
 					title: 'Lựa chọn Mô hình Doanh nghiệp để Tối ưu Thuế: LLC và S-Corp',
 					category: 'Chiến lược Thuế',
-					complexity: 'trung bình',
-					readTime: '8 phút',
 					summary:
-						'Việc chọn đúng mô hình doanh nghiệp là rất quan trọng để tối ưu hóa nghĩa vụ thuế của bạn. Hướng dẫn này cung cấp một phân tích so sánh toàn diện về các cấu trúc doanh nghiệp, đặc biệt tập trung vào Công ty Trách nhiệm Hữu hạn (LLC) và S-Corporations. Chúng tôi đi sâu vào cách mỗi cấu trúc tác động đến nghĩa vụ thuế tự kinh doanh, tính linh hoạt trong hoạt động và sức khỏe tài chính tổng thể. Bằng cách hiểu những khác biệt này, chủ doanh nghiệp có thể đưa ra quyết định sáng suốt để giảm thiểu thuế.',
-					link: '/#',
+						'So sánh LLC và S-Corp về thuế tự kinh doanh, tính linh hoạt và công việc quản lý hằng năm, để chọn mô hình phù hợp với doanh nghiệp của bạn.',
 				},
 				{
 					id: 'tax-article-002',
 					title: 'Thuế Ước tính Hàng quý: Tránh các Khoản Phạt',
 					category: 'Tuân thủ',
-					complexity: 'cơ bản',
-					readTime: '5 phút',
 					summary:
-						'Việc xử lý các khoản thuế ước tính hàng quý là điều cần thiết đối với các nhà thầu độc lập, người làm nghề tự do và chủ doanh nghiệp nhỏ. Tài liệu này giúp bạn hiểu các quy định an toàn (safe harbor) quan trọng và cung cấp các mẹo thực tế để tối ưu hóa lịch thanh toán hàng quý. Bằng cách tính toán chính xác số thuế ước tính và tuân thủ các thời hạn quan trọng, bạn có thể tránh được các khoản phạt tốn kém do nộp thiếu từ IRS. Hãy đảm bảo dòng tiền của bạn luôn ổn định.',
-					link: '/#',
+						'Dành cho nhà thầu độc lập, người làm nghề tự do và chủ doanh nghiệp nhỏ: nộp bao nhiêu, nộp khi nào, và quy định safe harbor giúp bạn tránh tiền phạt nộp thiếu ra sao.',
 				},
 				{
 					id: 'tax-article-003',
 					title:
 						'Các Yếu tố Kích hoạt Kiểm toán IRS: Điều Chủ Doanh nghiệp Cần Biết',
 					category: 'Phòng vệ Kiểm toán',
-					complexity: 'nâng cao',
-					readTime: '12 phút',
 					summary:
-						'Đối mặt với kiểm toán từ IRS là một viễn cảnh đáng lo ngại. Bài viết này nêu bật các hạng mục khấu trừ rủi ro cao và các dấu hiệu cảnh báo thường thu hút sự chú ý của cơ quan thuế. Chúng tôi phác thảo các yêu cầu về tài liệu chứng minh và chia sẻ các chiến lược chủ động để giúp bạn luôn sẵn sàng trước mọi đợt kiểm tra. Hãy tìm hiểu cách tổ chức hồ sơ tài chính một cách tỉ mỉ, minh chứng cho các khoản khấu trừ và bảo vệ doanh nghiệp khỏi các khoản nợ thuế bất ngờ.',
-					link: '/#',
+						'Những khoản khấu trừ và dấu hiệu thường khiến IRS chú ý, cùng các hồ sơ cần lưu giữ để bạn sẵn sàng nếu nhận được thư.',
 				},
 				{
 					id: 'tax-article-004',
 					title: 'Mối Liên hệ Thuế Đa bang Trong Kỷ nguyên Làm việc Từ xa',
 					category: 'Tư vấn',
-					complexity: 'nâng cao',
-					readTime: '10 phút',
 					summary:
-						'Sự chuyển dịch sang làm việc từ xa đã làm thay đổi hoàn toàn bối cảnh thuế cấp tiểu bang. Hướng dẫn này tập trung vào việc xử lý các nghĩa vụ thuế phức tạp khi nhân viên và nhà thầu của bạn hoạt động trên nhiều khu vực pháp lý khác nhau. Chúng tôi phân tích khái niệm mối liên hệ thuế (tax nexus), giải thích cách nhân sự từ xa có thể vô tình tạo ra các nghĩa vụ thuế thu nhập, thuế lương và thuế bán hàng mới cho công ty. Hãy trang bị kiến thức để quản lý việc tuân thủ đa bang hiệu quả.',
-					link: '/#',
+						'Nhân viên và nhà thầu làm việc từ xa có thể tạo ra nghĩa vụ thuế thu nhập, thuế lương và thuế bán hàng ở tiểu bang khác như thế nào, và cách tuân thủ đúng.',
 				},
 			],
 		},
@@ -525,7 +513,7 @@ const pageData = {
 			label: 'LIÊN HỆ',
 			title1: 'Hãy nói chuyện về',
 			title2: 'những con số.',
-			formLabel: 'GỬI TIN NHẮN',
+			formLabel: 'YÊU CẦU TƯ VẤN',
 			headlineDescription:
 				'Sẵn sàng tối ưu hóa chiến lược thuế của bạn hoặc giải quyết một vấn đề IRS phức tạp? Chúng tôi chỉ cách một cuộc trò chuyện.',
 			formSubheadline: 'GỬI TIN NHẮN',
@@ -537,23 +525,23 @@ const pageData = {
 					id: 'fullName',
 					label: 'Họ và Tên',
 					type: 'text',
-					placeholder: 'Họ và Tên',
+					placeholder: '',
 				},
 				{
 					id: 'email',
 					label: 'Email',
 					type: 'email',
-					placeholder: 'Email',
+					placeholder: 'you@example.com',
 				},
 				{
 					id: 'message',
 					label: 'Tin Nhắn',
 					type: 'textarea',
-					placeholder: 'Hãy cho chúng tôi biết tình huống của bạn...',
+					placeholder: 'Tình huống của bạn và thời gian thuận tiện để liên hệ',
 				},
 			],
 			formCta: {
-				label: 'Gửi Tin Nhắn',
+				label: 'Gửi Yêu Cầu',
 				type: 'submit',
 				icon: 'arrow-small-right',
 			},
@@ -590,7 +578,7 @@ const pageData = {
 				{ label: 'Dịch Vụ', href: '#services' },
 				{ label: 'Bảng Giá', href: '#pricing' },
 				{ label: 'Về Chúng Tôi', href: '#about' },
-				{ label: 'Tin Tức', href: '#insights' },
+				{ label: 'Chủ Đề Thuế', href: '#insights' },
 				{ label: 'Liên Hệ', href: '#contact' },
 			],
 			principals: [
@@ -1339,6 +1327,8 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			closeMenu: 'Đóng menu',
 			switchTheme: 'Đổi giao diện sáng/tối',
 			switchLanguage: 'Đổi ngôn ngữ',
+			pauseMotion: 'Tạm dừng chuyển động',
+			playMotion: 'Tiếp tục chuyển động',
 		},
 		notFound: {
 			title1: '4',
@@ -1368,7 +1358,7 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			services: 'Services',
 			pricing: 'Pricing',
 			about: 'About Us',
-			insights: 'Insights',
+			insights: 'Tax Topics',
 			contact: 'Contact',
 		},
 		hero: {
@@ -1454,8 +1444,8 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			askPrefill: 'I’m interested in: ',
 			label: 'OUR EXPERTISE',
 			title1: 'More Than',
-			title2: 'Just Tax',
-			title3: 'Prep.',
+			title2: 'Just',
+			title3: 'Tax Prep.',
 			description:
 				'We align your personal and business finances to find the savings others miss and secure your long-term assets.',
 			services: [
@@ -1604,7 +1594,7 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			],
 		},
 		pricing: {
-			label: 'Proven Transparency',
+			label: 'Pricing',
 			title1: 'Financial',
 			title2: 'Clarity,',
 			title3: 'Scaled.',
@@ -1725,14 +1715,15 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 						unit: 'month',
 					},
 					description:
-						'Comprehensive business bookkeeping service for large businesses with complex accounting needs.',
+						'Comprehensive business bookkeeping service for medium-sized businesses with complex accounting needs and ongoing financial support.',
 					includes: [
 						'Transaction recording',
 						'Monthly financial reporting',
 						'Monthly account reconciliation',
 						'Annual tax preparation support',
 						'Periodic financial consulting',
-						'Advanced financial analysis',
+						'Cash flow management support',
+						'Profit and cost analysis',
 					],
 				},
 			],
@@ -1809,51 +1800,39 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 		insights: {
 			askCta: 'Ask Us About This',
 			askPrefill: 'I’d like to talk about: ',
-			label: 'The Advisory Vault',
-			title1: 'Latest',
-			title2: 'Insights',
+			label: 'Common topics',
+			title1: 'Tax topics',
+			title2: 'we help with.',
 			description:
-				'Stay updated with the latest trends, tips, and strategies in tax and advisory services.',
+				'Tax questions we can work through with you. Pick one to start a conversation.',
 			items: [
 				{
 					id: 'tax-article-001',
 					title: 'Entity Selection for Tax Efficiency: LLC vs S-Corp',
 					category: 'Tax Strategy',
-					complexity: 'intermediate',
-					readTime: '8 min',
 					summary:
-						'Choosing the right business entity is crucial for optimizing your tax obligations. This guide provides a comprehensive comparative analysis of pass-through entity structures, specifically focusing on Limited Liability Companies (LLCs) and S-Corporations. We delve into how each structure uniquely impacts your self-employment tax liability, operational flexibility, and overall financial health. By understanding these key differences, business owners can make informed decisions that align with their long-term growth and tax minimization goals.',
-					link: '/#',
+						'How an LLC and an S-Corp differ in self-employment tax, flexibility and yearly upkeep, and which one fits your business.',
 				},
 				{
 					id: 'tax-article-002',
 					title: 'Quarterly Estimated Taxes: Avoiding Penalties',
 					category: 'Compliance',
-					complexity: 'easy',
-					readTime: '5 min',
 					summary:
-						'Navigating the complexities of quarterly estimated taxes is essential for independent contractors, freelancers, and small business owners. This resource helps you understand crucial safe harbor rules and provides actionable tips for optimizing your quarterly payment schedules. By accurately calculating your estimated tax burden and meeting key deadlines, you can effectively avoid costly underpayment penalties from the IRS. Ensure your cash flow remains steady and your business stays fully compliant throughout the fiscal year.',
-					link: '/#',
+						'For contractors, freelancers and small business owners: how much to pay, when to pay it, and how the safe harbor rules help you avoid underpayment penalties.',
 				},
 				{
 					id: 'tax-article-003',
 					title: 'IRS Audit Triggers: What Business Owners Must Know',
 					category: 'Audit Defense',
-					complexity: 'advanced',
-					readTime: '12 min',
 					summary:
-						'Facing an IRS audit is a daunting prospect for any business. This detailed overview highlights the most common high-risk deduction categories and red flags that typically trigger IRS scrutiny. We outline strict documentation requirements and share proactive, preventative strategies to help you maintain continuous audit readiness. Learn how to meticulously organize your financial records, substantiate your claims, and protect your enterprise from unexpected tax liabilities and stressful compliance examinations.',
-					link: '/#',
+						'The deductions and red flags that tend to draw IRS attention, and the records to keep so you are ready if a letter arrives.',
 				},
 				{
 					id: 'tax-article-004',
 					title: 'Multi-State Tax Nexus in the Remote Work Era',
 					category: 'Advisory',
-					complexity: 'advanced',
-					readTime: '10 min',
 					summary:
-						'The rapid shift towards remote work has fundamentally altered the landscape of state-level taxation. This guide focuses on navigating complex state tax obligations when your employees and independent contractors operate across multiple jurisdictions. We break down the evolving concept of a tax nexus, explaining how remote staff can unintentionally create new income, payroll, and sales tax liabilities for your company. Equip yourself with the knowledge to manage cross-border compliance efficiently and avoid unexpected state tax burdens.',
-					link: '/#',
+						'How remote employees and contractors can create income, payroll and sales tax obligations in other states, and how to stay on top of them.',
 				},
 			],
 		},
@@ -1883,7 +1862,7 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			title2: 'numbers.',
 			headlineDescription:
 				"Ready to optimize your tax strategy or resolve a complex IRS matter? We're one conversation away.",
-			formLabel: 'SEND A MESSAGE',
+			formLabel: 'REQUEST A CONSULTATION',
 			formHeadline: 'We respond within 24 hours.',
 			formDescription:
 				"All inquiries are treated with full confidentiality. Whether you're an individual or enterprise, our team is prepared to deliver clarity.",
@@ -1892,23 +1871,23 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 					id: 'fullName',
 					label: 'Full Name',
 					type: 'text',
-					placeholder: 'Full Name',
+					placeholder: '',
 				},
 				{
 					id: 'email',
 					label: 'Email',
 					type: 'email',
-					placeholder: 'Email',
+					placeholder: 'you@example.com',
 				},
 				{
 					id: 'message',
 					label: 'Message',
 					type: 'textarea',
-					placeholder: 'Let us know your situation...',
+					placeholder: 'Your situation, and good times to reach you',
 				},
 			],
 			formCta: {
-				label: 'Send Message',
+				label: 'Send Request',
 				type: 'submit',
 				icon: 'arrow-small-right',
 			},
@@ -1944,7 +1923,7 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 				{ label: 'Services', href: '#services' },
 				{ label: 'Pricing', href: '#pricing' },
 				{ label: 'About Us', href: '#about' },
-				{ label: 'Insights', href: '#insights' },
+				{ label: 'Tax Topics', href: '#insights' },
 				{ label: 'Contact', href: '#contact' },
 			],
 			principals: [
@@ -2693,6 +2672,8 @@ If there is any inconsistency between the English and Vietnamese versions of thi
 			closeMenu: 'Close menu',
 			switchTheme: 'Switch light/dark theme',
 			switchLanguage: 'Change language',
+			pauseMotion: 'Pause motion',
+			playMotion: 'Play motion',
 		},
 		notFound: {
 			title1: '4',

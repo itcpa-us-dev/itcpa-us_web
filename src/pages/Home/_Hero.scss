@@ -31,6 +31,10 @@
 		& > span {
 			display: block;
 		}
+		// Vietnamese stacks accents above and below the letters
+		&:lang(vi) {
+			line-height: 1.2;
+		}
 		&__accent {
 			display: inline-block;
 			padding: 0 0.2em 0.06em;
@@ -87,6 +91,7 @@
 		position: relative;
 		&__image {
 			width: 100%;
+			height: auto; // the height attribute would otherwise override aspect-ratio
 			aspect-ratio: 4 / 5;
 			max-height: 620px;
 			object-fit: cover;
@@ -127,10 +132,18 @@
 				letter-spacing: -0.02em;
 				color: var(--text-obsidian);
 			}
+			&--paused {
+				animation-play-state: paused;
+			}
+		}
+		& .motion-toggle {
+			position: absolute;
+			top: 8px;
+			right: 8px;
 		}
 		&__summary {
 			font-size: 12px;
-			color: var(--text-citron);
+			color: var(--text-accent);
 		}
 	}
 
@@ -202,7 +215,9 @@
 			align-items: center;
 			justify-content: space-between;
 			padding: 12px 16px;
-			&__window {
+			gap: 16px;
+			&__window,
+			& .motion-toggle {
 				display: none;
 			}
 		}

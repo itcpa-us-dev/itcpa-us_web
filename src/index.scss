@@ -82,7 +82,13 @@ select {
 input:focus-visible,
 textarea:focus-visible {
 	outline: none;
-	border-bottom-color: var(--border-citron) !important;
+	border-bottom-color: var(--text-accent) !important;
+	box-shadow: 0 1px 0 var(--text-accent);
+}
+
+/* Sections receive focus after in-page navigation (utils/Scroll); no ring needed there */
+section:focus {
+	outline: none;
 }
 
 /* Visible only to screen readers */
@@ -164,6 +170,9 @@ body {
 }
 .text--citron {
 	color: var(--text-citron);
+}
+.text--accent {
+	color: var(--text-accent);
 }
 .text--obsidian {
 	color: var(--text-obsidian);
@@ -442,6 +451,35 @@ body {
 	--translateYEnd: 0px;
 	animation: fadeIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 	animation-delay: var(--d, 0ms);
+}
+
+/*
+ * Exit on scroll: as the last part of a section leaves the top of the screen, its content
+ * fades and drifts up, tied to the scroll position (so it reverses on the way back).
+ * Browsers without scroll-driven animations simply skip it.
+ */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		// Not the contact form: it must stay readable while someone fills it in
+		section:not(#contact) {
+			view-timeline: --section block;
+		}
+		section:not(#contact).is-shown .reveal {
+			animation:
+				fadeIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards,
+				section-exit auto cubic-bezier(0.65, 0, 0.35, 1) forwards;
+			animation-timeline: auto, --section;
+			// Start while the content is still in view, finish before it reaches the header.
+			// The px caps keep short sections from fading at rest on very tall screens.
+			animation-range:
+				normal,
+				exit-crossing calc(100% - min(65vh, 600px)) exit-crossing calc(100% - min(20vh, 180px));
+		}
+		// Never fade something a keyboard user is on
+		section:not(#contact).is-shown:has(:focus-visible) .reveal {
+			animation-name: fadeIn, none;
+		}
+	}
 }
 
 /* Small uppercase label that sits above a section title */

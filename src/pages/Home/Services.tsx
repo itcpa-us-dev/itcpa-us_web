@@ -11,8 +11,9 @@ const Services = () => {
 	const language = useAppSelector((state) => state.theme.language);
 	const services = (language === 'vn' ? pageData.vn : pageData.en).services;
 	const goToContact = useGoToContact();
-	// One panel open at a time; start with the first so visitors see what's inside
-	const [openId, setOpenId] = useState<string | null>(services.services[0]?.id ?? null);
+	// Start with the first open so visitors see what's inside. Opening one leaves the others alone:
+	// closing a tall panel above would push the one just tapped off a phone screen.
+	const [openIds, setOpenIds] = useState<string[]>(services.services.slice(0, 1).map((s) => s.id));
 
 	const t = {
 		includes: language === 'vn' ? 'Bao Gồm' : 'What’s included',
@@ -48,7 +49,7 @@ const Services = () => {
 
 			<ul className="font-mono services__list">
 				{services.services.map((item, index) => {
-					const isOpen = openId === item.id;
+					const isOpen = openIds.includes(item.id);
 					const panelId = `${item.id}-panel`;
 					const buttonId = `${item.id}-button`;
 					return (
@@ -63,7 +64,9 @@ const Services = () => {
 									className="services__item__trigger"
 									aria-expanded={isOpen}
 									aria-controls={panelId}
-									onClick={() => setOpenId(isOpen ? null : item.id)}>
+									onClick={() =>
+										setOpenIds(isOpen ? openIds.filter((id) => id !== item.id) : [...openIds, item.id])
+									}>
 									<span className="services__item__index">
 										{String(index + 1).padStart(2, '0')}
 									</span>
@@ -88,7 +91,7 @@ const Services = () => {
 										className="services__panel">
 										<div className="services__panel__inner">
 											<div className="services__panel__main">
-												<p className="font-mono uppercase text--citron services__panel__kicker">
+												<p className="font-mono uppercase text--accent services__panel__kicker">
 													{item.title}
 												</p>
 												<p className="font-heading services__panel__description">

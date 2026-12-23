@@ -46,6 +46,7 @@
 		&__item {
 			display: flex;
 			flex-direction: column-reverse; // number on top, label under it (dt stays first for screen readers)
+			justify-content: flex-end; // keep the numbers level when one label wraps
 			gap: 8px;
 			&__value {
 				font-size: clamp(44px, 5vw, 64px);

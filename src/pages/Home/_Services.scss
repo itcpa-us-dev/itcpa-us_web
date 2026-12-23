@@ -43,7 +43,7 @@
 			color: var(--text-obsidian);
 			&:hover {
 				.services__item__label {
-					color: var(--text-citron);
+					color: var(--text-accent);
 				}
 				.services__item__icon i {
 					background-color: var(--background-citron);
@@ -96,7 +96,7 @@
 		}
 		&--open {
 			.services__item__label {
-				color: var(--text-citron);
+				color: var(--text-accent);
 			}
 			.services__item__icon {
 				border-color: var(--border-citron);

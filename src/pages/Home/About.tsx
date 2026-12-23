@@ -52,7 +52,7 @@ const About = () => {
 							/>
 						</div>
 						<div className="about__person__body">
-							<p className="font-mono uppercase text--citron about__person__role">{person.title}</p>
+							<p className="font-mono uppercase text--accent about__person__role">{person.title}</p>
 							<h3 className="flex items-center font-heading about__person__name">
 								<span>{person.name}</span>
 								<span className="font-mono about__person__designation">{person.designation}</span>

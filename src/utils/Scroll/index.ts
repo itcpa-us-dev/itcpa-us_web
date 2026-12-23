@@ -1,105 +1,48 @@
+import { animate } from 'framer-motion';
+
+// Slow wind-up, fast middle, soft landing
+const EASE: [number, number, number, number] = [0.8, 0, 0.15, 1];
+
+let stopCurrent: (() => void) | undefined;
+
 /**
- * Cubic Bezier Easing Helper
- * For easing, P0 is (0,0) and P3 is (1,1).
+ * Glides to a section and moves keyboard focus there, so the next Tab continues from
+ * that section. The fixed header's height comes from `scroll-margin-top` in index.scss.
  */
-const cubicBezier = (
-	progress: number,
-	p1x: number = 0,
-	p1y: number = 0,
-	p2x: number = 1,
-	p2y: number = 1,
-): number => {
-	const cx = 3 * p1x;
-	const bx = 3 * (p2x - p1x) - cx;
-	const ax = 1 - cx - bx;
-
-	const cy = 3 * p1y;
-	const by = 3 * (p2y - p1y) - cy;
-	const ay = 1 - cy - by;
-
-	const sampleCurveX = (t: number) => ((ax * t + bx) * t + cx) * t;
-	const sampleCurveY = (t: number) => ((ay * t + by) * t + cy) * t;
-	const sampleCurveDerivativeX = (t: number) =>
-		(3 * ax * t + 2 * bx) * t + cx;
-
-	const solveCurveX = (x: number): number => {
-		let t = x;
-
-		// Newton-Raphson iteration
-		for (let i = 0; i < 8; i++) {
-			const xEstimate = sampleCurveX(t) - x;
-			const derivative = sampleCurveDerivativeX(t);
-
-			if (Math.abs(xEstimate) < 1e-6) return t;
-			if (Math.abs(derivative) < 1e-6) break;
-
-			t -= xEstimate / derivative;
-		}
-
-		// Fallback to bisection
-		let t0 = 0;
-		let t1 = 1;
-		t = x;
-
-		while (t0 < t1) {
-			const xEstimate = sampleCurveX(t);
-
-			if (Math.abs(xEstimate - x) < 1e-6) return t;
-
-			if (x > xEstimate) {
-				t0 = t;
-			} else {
-				t1 = t;
-			}
-
-			t = (t0 + t1) / 2;
-		}
-
-		return t;
-	};
-
-	return sampleCurveY(solveCurveX(progress));
-};
-
-export const scrollToWithBezier = (
-	element: HTMLElement | Window,
-	targetY: number,
-	duration: number = 500,
-	points: [number, number, number, number] = [1, -0.078, 0.419, 1.494],
-) => {
-	const startY =
-		'scrollY' in element ? element.scrollY : element.scrollTop;
-
-	const distance = targetY - startY;
-	const startTime = performance.now();
-
-	const step = (currentTime: number) => {
-		const elapsed = currentTime - startTime;
-		const progress = Math.min(elapsed / duration, 1);
-
-		const easedProgress = cubicBezier(progress, ...points);
-		const nextY = startY + distance * easedProgress;
-
-		element.scrollTo(0, nextY);
-
-		if (progress < 1) {
-			requestAnimationFrame(step);
-		}
-	};
-
-	requestAnimationFrame(step);
-};
-
-// Height of the fixed header, so a section's heading doesn't land underneath it
-const HEADER_OFFSET = 80;
-
 export const scrollTo = (href: string) => {
-	const el = document.querySelector(href);
-	if (el)
-		scrollToWithBezier(
-			window,
-			Math.max(0, el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET),
-			500,
-			[1, -0.078, 0.419, -0.21],
-		);
+	const el = document.querySelector<HTMLElement>(href);
+	if (!el) return;
+	stopCurrent?.();
+	el.tabIndex = -1;
+	el.focus({ preventScroll: true });
+
+	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		el.scrollIntoView({ behavior: 'instant' });
+		return;
+	}
+
+	const start = window.scrollY;
+	const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+	// Measured on every frame: the page can change height while images load on the way
+	const target = () => Math.max(0, el.getBoundingClientRect().top + window.scrollY - margin);
+	// 0.7s for a neighbouring section, up to 1.2s across the whole page
+	const duration = Math.min(1.2, 0.7 + Math.abs(target() - start) / 16000);
+
+	const animation = animate(0, 1, {
+		duration,
+		ease: EASE,
+		// "instant" keeps the CSS smooth scrolling from fighting each step
+		onUpdate: (p) => window.scrollTo({ top: start + (target() - start) * p, behavior: 'instant' }),
+		onComplete: () => stopCurrent?.(),
+	});
+
+	// The visitor always wins: scrolling, touching or pressing a key ends the glide
+	const events = ['wheel', 'touchstart', 'keydown'] as const;
+	const stop = () => {
+		animation.stop();
+		events.forEach((name) => window.removeEventListener(name, stop));
+		stopCurrent = undefined;
+	};
+	events.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+	stopCurrent = stop;
 };

@@ -9,15 +9,6 @@
 			width: 420px;
 			height: 220px;
 			flex-shrink: 0;
-			&__title {
-				left: 16px;
-				bottom: 14px;
-				font-size: 12px;
-				font-weight: 600;
-				letter-spacing: 0.04em;
-				color: #fafafa;
-				text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
-			}
 			&__image {
 				height: 100%;
 				width: 100%;
@@ -36,6 +27,11 @@
 			animation-play-state: paused;
 		}
 	}
+	& .motion-toggle {
+		position: absolute;
+		right: 16px;
+		bottom: 26px;
+	}
 	@include respond-down-to('md') {
 		&__content__item {
 			width: 280px;
@@ -48,6 +44,9 @@
 }
 .image-slider--left .image-slider__content {
 	animation: infinite-scroll 60s linear infinite;
+}
+.image-slider--paused .image-slider__content {
+	animation-play-state: paused;
 }
 
 @keyframes infinite-scroll {

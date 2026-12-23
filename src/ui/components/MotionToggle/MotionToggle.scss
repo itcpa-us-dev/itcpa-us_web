@@ -1,0 +1,26 @@
+.motion-toggle {
+	display: grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	cursor: pointer;
+	color: var(--text-obsidian);
+	background-color: var(--background-alabaster);
+	// Two bars while playing, a triangle while paused
+	&::before {
+		content: '';
+		width: 10px;
+		height: 12px;
+		border: solid currentColor;
+		border-width: 0 3px;
+	}
+	&--paused::before {
+		border: none;
+		background-color: currentColor;
+		clip-path: polygon(0 0, 100% 50%, 0 100%);
+	}
+	// Nothing moves in this mode, so there is nothing to pause
+	@media (prefers-reduced-motion: reduce) {
+		display: none;
+	}
+}

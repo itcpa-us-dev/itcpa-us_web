@@ -27,28 +27,25 @@ type PolicyContentProps = {
 
 const PolicyContent = ({ language, policyData }: PolicyContentProps) => {
 	return (
-		<section className="flex relative policy__content">
-			<div className="policy__content__navigation">
-				<h4 className="font-mono text--obsidian">
-					{language === 'vn' ? 'Nội dung' : 'Contents'}
-				</h4>
-				<nav className="font-mono policy__content__navigation__list">
-					<ul>
-						{policyData.contentList.map((item, index) => {
-							return (
-								<li
-									key={`content-item-${index}`}
-									className="flex text--muted policy__content__navigation__list__item">
-									<span>{(index + 1).toString().padStart(2, 'O')}</span>
-									<span>
-										<a href={`${item.href}`}>{item.label}</a>
-									</span>
-								</li>
-							);
-						})}
-					</ul>
+		<section className="policy__content">
+			{/* Open beside the text on wide screens; a tap-to-open list above it on small ones */}
+			<details
+				className="font-mono policy__content__navigation"
+				open={window.matchMedia('(min-width: 1024px)').matches}>
+				<summary className="text--obsidian">{language === 'vn' ? 'Nội dung' : 'Contents'}</summary>
+				<nav aria-label={language === 'vn' ? 'Nội dung' : 'Contents'}>
+					<ol>
+						{policyData.contentList.map((item, index) => (
+							<li key={item.href}>
+								<a className="flex text--muted" href={item.href}>
+									<span>{(index + 1).toString().padStart(2, '0')}</span>
+									<span>{item.label}</span>
+								</a>
+							</li>
+						))}
+					</ol>
 				</nav>
-			</div>
+			</details>
 			<div className="flex flex-column policy__content__main">
 				{policyData.content.map((section, index) => {
 					return (
@@ -56,14 +53,12 @@ const PolicyContent = ({ language, policyData }: PolicyContentProps) => {
 							key={`section-${index}`}
 							id={section.id}
 							className="flex flex-column policy__content__main__item">
-							<div className="flex items-center policy__content__main__item__title">
-								<h1 className="text--muted policy__content__main__item__title__number">
-									{(index + 1).toString().padStart(2, 'O')}
-								</h1>
-								<h2 className="text--muted font-mono policy__content__main__item__title__title">
-									{section.title}
-								</h2>
-							</div>
+							<h2 className="flex font-heading text--obsidian policy__content__main__item__title">
+								<span className="font-mono text--muted">
+									{(index + 1).toString().padStart(2, '0')}
+								</span>
+								<span>{section.title}</span>
+							</h2>
 							<p className="font-mono policy__content__main__item__subtitle">
 								{section.subtitle}
 							</p>
@@ -102,18 +97,15 @@ const PolicyContent = ({ language, policyData }: PolicyContentProps) => {
 										);
 									})}
 							</div>
-							<Button
-								className="button button--icon-right button--hollow policy__content__main__item__back-to-top"
-								onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-								<a href="#top">
-									{' '}
-									{language === 'vn' ? 'Lên đầu trang' : 'Back to top'}
-								</a>
-								<Icon name="caret-up" size="small" />
-							</Button>
 						</div>
 					);
 				})}
+				<Button
+					className="button--icon-right button--hollow policy__back-to-top"
+					onClick={() => window.scrollTo({ top: 0 })}>
+					{language === 'vn' ? 'Lên đầu trang' : 'Back to top'}
+					<Icon name="caret-up" size="small" />
+				</Button>
 			</div>
 		</section>
 	);

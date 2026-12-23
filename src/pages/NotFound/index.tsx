@@ -1,4 +1,4 @@
-import { type JSX } from 'react';
+import { type JSX, useEffect } from 'react';
 import './NotFound.scss';
 import { pageData, firmPhone } from '../../data';
 import { useAppSelector } from '../../store';
@@ -11,6 +11,14 @@ const NotFound = (): JSX.Element => {
 	const notFoundData = data.notFound;
 	// Show just the path ("/old-page"), not the whole URL: shorter and easier to read
 	const requestedPath = `${window.location.pathname}${window.location.search}`;
+
+	useEffect(() => {
+		const previous = document.title;
+		document.title = `${notFoundData.error} | IT CPA & Advisory, PLLC`;
+		return () => {
+			document.title = previous;
+		};
+	}, [notFoundData.error]);
 
 	return (
 		<div className="not-found">
