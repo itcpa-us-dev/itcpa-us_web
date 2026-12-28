@@ -8,6 +8,8 @@ import ImageSlider from './ImageSlider';
 import Achievement from './Achievement';
 import Insights from './Insights';
 import Process from './Process';
+import Checklist from './Checklist';
+import Deadlines from './Deadlines';
 import Faq from './Faq';
 import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
@@ -26,17 +28,20 @@ const Home = () => {
 	}, [location]);
 
 	// Order follows the questions a new visitor has:
-	// what do you do → can I trust you → what exactly → how does it work → what does it cost → who are you → still unsure → contact
+	// can you help me → can I trust you → what does it cost → how do I start, with what, by when → still unsure → contact
+	// Keep the header and footer menus (data/index.ts) in the same order.
 	return (
 		<div className="home">
 			<Hero />
 			<ImageSlider direction="left" />
-			<Achievement />
 			<Services />
-			<Process />
-			<Pricing />
-			<About />
 			<Insights />
+			<Achievement />
+			<About />
+			<Pricing />
+			<Process />
+			<Checklist />
+			<Deadlines />
 			<Faq />
 			<Contact />
 		</div>

@@ -19,9 +19,9 @@ const pageData = {
 		navbar: {
 			home: 'Trang Chủ',
 			services: 'Dịch Vụ',
-			pricing: 'Bảng Giá',
-			about: 'Về Chúng Tôi',
 			insights: 'Chủ Đề Thuế',
+			about: 'Về Chúng Tôi',
+			pricing: 'Bảng Giá',
 			contact: 'Liên Hệ',
 		},
 		hero: {
@@ -432,6 +432,181 @@ const pageData = {
 				},
 			],
 		},
+		checklist: {
+			label: 'CẦN CHUẨN BỊ GÌ',
+			title1: 'Chuẩn bị một lần.',
+			title2: 'Tự tin khai thuế.',
+			description: 'Dành cho khai thuế cá nhân. Bạn không cần có sẵn các giấy tờ này để đặt lịch, và thiếu một vài thứ cũng không sao. Khi sẵn sàng gửi, vui lòng dùng cổng thông tin khách hàng bảo mật, không gửi qua email hoặc biểu mẫu liên hệ.',
+			copy: 'Sao Chép Danh Sách',
+			copied: 'Đã sao chép. Bạn có thể dán vào ghi chú hoặc tin nhắn.',
+			failed: 'Không sao chép được. Vui lòng chọn danh sách và tự sao chép.',
+			groups: [
+				{
+					id: 'checklist-1',
+					icon: 'file-user',
+					title: 'Về bạn',
+					items: [
+						{ name: 'Giấy tờ tùy thân có ảnh', detail: 'của bạn, và của vợ/chồng nếu khai chung' },
+						{ name: 'Thẻ An Sinh Xã Hội hoặc thư cấp ITIN', detail: 'của mọi người trong hồ sơ thuế' },
+						{ name: 'Hồ sơ thuế năm trước', detail: 'nếu không phải do chúng tôi khai' },
+						{ name: 'Số định tuyến và số tài khoản ngân hàng', detail: 'để nhận tiền hoàn thuế trực tiếp' },
+					],
+				},
+				{
+					id: 'checklist-2',
+					icon: 'sack-dollar',
+					title: 'Thu nhập của bạn',
+					items: [
+						{ name: 'Mẫu W-2', detail: 'từ mọi công việc bạn đã làm trong năm' },
+						{ name: 'Các mẫu 1099', detail: 'cho việc làm theo hợp đồng, tiền lãi, cổ tức, bán cổ phiếu hoặc hưu trí' },
+						{ name: 'Mẫu SSA-1099', detail: 'nếu bạn nhận trợ cấp An Sinh Xã Hội' },
+						{ name: 'Tổng thu nhập và chi phí', detail: 'nếu bạn tự kinh doanh' },
+					],
+				},
+				{
+					id: 'checklist-3',
+					icon: 'home',
+					title: 'Chi phí của bạn',
+					items: [
+						{ name: 'Mẫu 1098 và hóa đơn thuế bất động sản', detail: 'nếu bạn sở hữu nhà' },
+						{ name: 'Chi phí giữ trẻ', detail: 'kèm tên, địa chỉ và mã số thuế của nơi giữ trẻ' },
+						{ name: 'Mẫu 1098-T và 1098-E', detail: 'cho học phí và tiền lãi vay sinh viên' },
+						{ name: 'Chứng từ quyên góp từ thiện', detail: 'và các khoản đóng góp IRA hoặc HSA' },
+					],
+				},
+				{
+					id: 'checklist-4',
+					icon: 'users',
+					title: 'Thay đổi trong năm',
+					items: [
+						{ name: 'Kết hôn, ly hôn hoặc có thêm con', detail: 'kèm ngày cụ thể' },
+						{ name: 'Mua hoặc bán nhà', detail: 'kèm bản Closing Disclosure' },
+						{ name: 'Mẫu 1095-A', detail: 'nếu bạn có bảo hiểm sức khỏe qua Marketplace' },
+						{ name: 'Thư từ IRS hoặc tiểu bang', detail: 'mà bạn đã nhận, kể cả khi có vẻ không quan trọng' },
+					],
+				},
+			],
+		},
+		deadlines: {
+			label: 'NGÀY QUAN TRỌNG',
+			title1: 'Bảy ngày',
+			description: 'Bạn tự kinh doanh hoặc có thu nhập chưa khấu trừ thuế? Bạn có thể cần nộp thêm bốn kỳ thuế ước tính.',
+			title2: 'cần nhớ.',
+			countdownPrefix: 'Sắp tới:',
+			note: 'Nếu hạn chót rơi vào cuối tuần hoặc ngày lễ, hạn sẽ dời sang ngày làm việc tiếp theo. Hạn của tiểu bang có thể khác. Chúng tôi sẽ xác nhận những ngày áp dụng cho bạn.',
+			items: [
+				{
+					id: 'deadline-1',
+					month: 1,
+					day: 15,
+					date: '15/1',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Thuế ước tính',
+							title: 'Kỳ nộp thứ 4 của năm trước',
+							text: 'Cho thu nhập từ tháng 9 đến tháng 12.',
+						},
+					],
+				},
+				{
+					id: 'deadline-2',
+					month: 1,
+					day: 31,
+					date: '31/1',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Giấy tờ của bạn',
+							title: 'Hạn gửi mẫu W-2 cho bạn',
+							text: 'Chủ lao động phải gửi W-2 trước hạn này. Hầu hết các mẫu 1099 đến vào khoảng giữa tháng 2.',
+						},
+					],
+				},
+				{
+					id: 'deadline-3',
+					month: 3,
+					day: 15,
+					date: '15/3',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Doanh nghiệp',
+							title: 'Hồ sơ thuế công ty hợp danh và S-Corp',
+							text: 'Hạn nộp mẫu 1065 và 1120-S, hoặc đơn xin gia hạn.',
+						},
+					],
+				},
+				{
+					id: 'deadline-4',
+					month: 4,
+					day: 15,
+					date: '15/4',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Cá nhân',
+							title: 'Hồ sơ thuế cá nhân và tiền thuế',
+							text: 'Hạn nộp mẫu 1040 cùng số thuế bạn còn nợ của năm trước.',
+						},
+						{
+							estimated: true,
+							tag: 'Thuế ước tính',
+							title: 'Kỳ nộp thứ 1 của năm nay',
+							text: 'Cho thu nhập từ tháng 1 đến tháng 3.',
+						},
+					],
+				},
+				{
+					id: 'deadline-5',
+					month: 6,
+					day: 15,
+					date: '15/6',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Thuế ước tính',
+							title: 'Kỳ nộp thứ 2',
+							text: 'Cho thu nhập của tháng 4 và tháng 5.',
+						},
+					],
+				},
+				{
+					id: 'deadline-6',
+					month: 9,
+					day: 15,
+					date: '15/9',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Thuế ước tính',
+							title: 'Kỳ nộp thứ 3',
+							text: 'Cho thu nhập từ tháng 6 đến tháng 8.',
+						},
+						{
+							estimated: false,
+							tag: 'Doanh nghiệp',
+							title: 'Hồ sơ công ty hợp danh và S-Corp đã gia hạn',
+							text: 'Hạn cuối nếu bạn đã xin gia hạn vào tháng 3.',
+						},
+					],
+				},
+				{
+					id: 'deadline-7',
+					month: 10,
+					day: 15,
+					date: '15/10',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Cá nhân',
+							title: 'Hồ sơ thuế cá nhân đã gia hạn',
+							text: 'Gia hạn cho bạn thêm thời gian nộp hồ sơ, không phải thêm thời gian nộp tiền thuế.',
+						},
+					],
+				},
+			],
+		},
 		faq: {
 			label: 'CÂU HỎI THƯỜNG GẶP',
 			title1: 'Giải đáp',
@@ -576,9 +751,9 @@ const pageData = {
 			navigation: [
 				{ label: 'Trang Chủ', href: '/' },
 				{ label: 'Dịch Vụ', href: '#services' },
-				{ label: 'Bảng Giá', href: '#pricing' },
-				{ label: 'Về Chúng Tôi', href: '#about' },
 				{ label: 'Chủ Đề Thuế', href: '#insights' },
+				{ label: 'Về Chúng Tôi', href: '#about' },
+				{ label: 'Bảng Giá', href: '#pricing' },
 				{ label: 'Liên Hệ', href: '#contact' },
 			],
 			principals: [
@@ -1356,9 +1531,9 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 		navbar: {
 			home: 'Home',
 			services: 'Services',
-			pricing: 'Pricing',
-			about: 'About Us',
 			insights: 'Tax Topics',
+			about: 'About Us',
+			pricing: 'Pricing',
 			contact: 'Contact',
 		},
 		hero: {
@@ -1760,6 +1935,181 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 				},
 			],
 		},
+		checklist: {
+			label: 'WHAT TO BRING',
+			title1: 'Gather once.',
+			title2: 'File with ease.',
+			description: 'For individual tax returns. You don’t need any of this to book, and it’s fine if something is missing. When you’re ready to share, use our secure client portal, not email or the contact form.',
+			copy: 'Copy Checklist',
+			copied: 'Copied. Paste it into your notes or a message.',
+			failed: 'Couldn’t copy. Please select the list and copy it yourself.',
+			groups: [
+				{
+					id: 'checklist-1',
+					icon: 'file-user',
+					title: 'About you',
+					items: [
+						{ name: 'Photo ID', detail: 'for you, and your spouse if filing jointly' },
+						{ name: 'Social Security cards or ITIN letters', detail: 'for everyone on the return' },
+						{ name: 'Last year’s tax return', detail: 'if we didn’t prepare it' },
+						{ name: 'Bank routing and account numbers', detail: 'for direct deposit' },
+					],
+				},
+				{
+					id: 'checklist-2',
+					icon: 'sack-dollar',
+					title: 'Money you earned',
+					items: [
+						{ name: 'W-2s', detail: 'from every job you held during the year' },
+						{ name: '1099s', detail: 'for contract work, interest, dividends, stock sales or retirement' },
+						{ name: 'SSA-1099', detail: 'if you received Social Security benefits' },
+						{ name: 'Income and expense totals', detail: 'if you’re self-employed' },
+					],
+				},
+				{
+					id: 'checklist-3',
+					icon: 'home',
+					title: 'Money you spent',
+					items: [
+						{ name: 'Form 1098 and property tax bills', detail: 'if you own a home' },
+						{ name: 'Childcare costs', detail: 'with the provider’s name, address and tax ID' },
+						{ name: 'Forms 1098-T and 1098-E', detail: 'for tuition and student loan interest' },
+						{ name: 'Records of donations', detail: 'and of IRA or HSA contributions' },
+					],
+				},
+				{
+					id: 'checklist-4',
+					icon: 'users',
+					title: 'What changed this year',
+					items: [
+						{ name: 'Marriage, divorce or a new child', detail: 'with the dates' },
+						{ name: 'A home bought or sold', detail: 'with the closing disclosure' },
+						{ name: 'Form 1095-A', detail: 'if you had Marketplace health insurance' },
+						{ name: 'IRS or state letters', detail: 'you received, even if they seem minor' },
+					],
+				},
+			],
+		},
+		deadlines: {
+			label: 'KEY DATES',
+			title1: 'Seven dates',
+			description: 'Self-employed, or earning income with no tax withheld? You may also need to make the four estimated tax payments.',
+			title2: 'to know.',
+			countdownPrefix: 'Next:',
+			note: 'A deadline that falls on a weekend or holiday moves to the next business day, and state deadlines can differ. We’ll confirm the dates that apply to you.',
+			items: [
+				{
+					id: 'deadline-1',
+					month: 1,
+					day: 15,
+					date: 'Jan 15',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Estimated tax',
+							title: '4th payment for last year',
+							text: 'Covers income from September to December.',
+						},
+					],
+				},
+				{
+					id: 'deadline-2',
+					month: 1,
+					day: 31,
+					date: 'Jan 31',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Your forms',
+							title: 'W-2s are due to you',
+							text: 'Employers must send W-2s by now. Most 1099s arrive by mid-February.',
+						},
+					],
+				},
+				{
+					id: 'deadline-3',
+					month: 3,
+					day: 15,
+					date: 'Mar 15',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Business',
+							title: 'Partnership and S-Corp returns',
+							text: 'Forms 1065 and 1120-S are due, or an extension request.',
+						},
+					],
+				},
+				{
+					id: 'deadline-4',
+					month: 4,
+					day: 15,
+					date: 'Apr 15',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Individual',
+							title: 'Personal returns and payment',
+							text: 'Form 1040 is due, along with any tax you owe for last year.',
+						},
+						{
+							estimated: true,
+							tag: 'Estimated tax',
+							title: '1st payment for this year',
+							text: 'Covers income from January to March.',
+						},
+					],
+				},
+				{
+					id: 'deadline-5',
+					month: 6,
+					day: 15,
+					date: 'Jun 15',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Estimated tax',
+							title: '2nd payment',
+							text: 'Covers income from April and May.',
+						},
+					],
+				},
+				{
+					id: 'deadline-6',
+					month: 9,
+					day: 15,
+					date: 'Sep 15',
+					entries: [
+						{
+							estimated: true,
+							tag: 'Estimated tax',
+							title: '3rd payment',
+							text: 'Covers income from June to August.',
+						},
+						{
+							estimated: false,
+							tag: 'Business',
+							title: 'Extended partnership and S-Corp returns',
+							text: 'The final due date if you filed an extension in March.',
+						},
+					],
+				},
+				{
+					id: 'deadline-7',
+					month: 10,
+					day: 15,
+					date: 'Oct 15',
+					entries: [
+						{
+							estimated: false,
+							tag: 'Individual',
+							title: 'Extended personal returns',
+							text: 'An extension gives you more time to file, not more time to pay.',
+						},
+					],
+				},
+			],
+		},
 		faq: {
 			label: 'FAQ',
 			title1: 'Questions,',
@@ -1921,9 +2271,9 @@ Nếu có bất kỳ điểm không nhất quán nào giữa phiên bản tiến
 			navigation: [
 				{ label: 'Home', href: '/' },
 				{ label: 'Services', href: '#services' },
-				{ label: 'Pricing', href: '#pricing' },
-				{ label: 'About Us', href: '#about' },
 				{ label: 'Tax Topics', href: '#insights' },
+				{ label: 'About Us', href: '#about' },
+				{ label: 'Pricing', href: '#pricing' },
 				{ label: 'Contact', href: '#contact' },
 			],
 			principals: [

@@ -1,7 +1,7 @@
 @use './../../styles/mixins' as *;
 
 .insights {
-	padding-top: clamp(24px, 3vw, 40px); // follows About, which already has bottom space
+	padding-top: clamp(24px, 3vw, 40px); // follows Services, which already has bottom space
 	padding-bottom: clamp(40px, 5vw, 64px);
 
 	&__header {
