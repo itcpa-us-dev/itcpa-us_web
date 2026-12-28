@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import Button from '../../ui/components/Button/Button';
 import Icon from '../../ui/components/Icon';
 
@@ -26,10 +27,42 @@ type PolicyContentProps = {
 };
 
 const PolicyContent = ({ language, policyData }: PolicyContentProps) => {
+	const navRef = useRef<HTMLDetailsElement>(null);
+	const [activeId, setActiveId] = useState(policyData.content[0].id);
+
+	// The section being read is the last one whose top has passed just under the top of the screen
+	useEffect(() => {
+		const update = () => {
+			const ids = policyData.content.map((section) => section.id);
+			const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+			const current = atBottom
+				? ids[ids.length - 1]
+				: ids.findLast((id) => document.getElementById(id)!.getBoundingClientRect().top <= 100);
+			setActiveId(current ?? ids[0]);
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+		return () => {
+			window.removeEventListener('scroll', update);
+			window.removeEventListener('resize', update);
+		};
+	}, [policyData]);
+
+	// The list can be taller than the screen: scroll it (not the page) to keep the current item in view
+	useEffect(() => {
+		const nav = navRef.current;
+		const link = nav?.querySelector('[aria-current]');
+		if (!nav || !link) return;
+		const offset = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+		nav.scrollTo({ top: nav.scrollTop + offset - nav.clientHeight / 2 });
+	}, [activeId]);
+
 	return (
 		<section className="policy__content">
 			{/* Open beside the text on wide screens; a tap-to-open list above it on small ones */}
 			<details
+				ref={navRef}
 				className="font-mono policy__content__navigation"
 				open={window.matchMedia('(min-width: 1024px)').matches}>
 				<summary className="text--obsidian">{language === 'vn' ? 'Nội dung' : 'Contents'}</summary>
@@ -37,7 +70,10 @@ const PolicyContent = ({ language, policyData }: PolicyContentProps) => {
 					<ol>
 						{policyData.contentList.map((item, index) => (
 							<li key={item.href}>
-								<a className="flex text--muted" href={item.href}>
+								<a
+									className="flex text--muted"
+									href={item.href}
+									aria-current={item.href === `#${activeId}` ? 'location' : undefined}>
 									<span>{(index + 1).toString().padStart(2, '0')}</span>
 									<span>{item.label}</span>
 								</a>

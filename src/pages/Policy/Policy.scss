@@ -62,9 +62,15 @@
 			}
 			& a {
 				gap: 12px;
-				padding: 7px 0;
+				padding: 7px 12px;
+				border-left: 2px solid var(--border-graphite);
 				&:hover {
 					color: var(--text-accent);
+				}
+				&[aria-current] {
+					font-weight: 700;
+					color: var(--text-accent);
+					border-left-color: var(--border-citron);
 				}
 			}
 		}
