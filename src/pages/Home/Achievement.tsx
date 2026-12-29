@@ -13,7 +13,7 @@ const Achievement = () => {
 	return (
 		<section
 			id="achievement"
-			className={`relative background--obsidian overflow-hidden achievement ${inView ? 'is-shown' : ''}`}
+			className={`relative background--obsidian achievement ${inView ? 'is-shown' : ''}`}
 			ref={ref}
 			aria-labelledby="achievement-title">
 			<div className="absolute achievement__background" aria-hidden="true">

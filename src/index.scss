@@ -454,26 +454,24 @@ body {
 }
 
 /*
- * Exit on scroll: as the last part of a section leaves the top of the screen, its content
- * fades and drifts up, tied to the scroll position (so it reverses on the way back).
+ * Exit on scroll: each `.reveal` element fades and drifts up as it slides under the header,
+ * tied to the scroll position (so it reverses on the way back).
+ * An ancestor with `overflow: hidden` would stop this from running; use `clip` there.
  * Browsers without scroll-driven animations simply skip it.
  */
 @supports (animation-timeline: view()) {
 	@media (prefers-reduced-motion: no-preference) {
 		// Not the contact form: it must stay readable while someone fills it in
-		section:not(#contact) {
-			view-timeline: --section block;
-		}
 		section:not(#contact).is-shown .reveal {
 			animation:
 				fadeIn 600ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards,
 				section-exit auto cubic-bezier(0.65, 0, 0.35, 1) forwards;
-			animation-timeline: auto, --section;
-			// Start while the content is still in view, finish before it reaches the header.
-			// The px caps keep short sections from fading at rest on very tall screens.
+			animation-timeline: auto, view(block 80px 0px); // 80px = the fixed header
+			// Start as the top edge meets the header, finish when the bottom edge does.
+			// At least 50px, so small text has room to fade; capped so tall cards stay readable longer.
 			animation-range:
 				normal,
-				exit-crossing calc(100% - min(65vh, 600px)) exit-crossing calc(100% - min(20vh, 180px));
+				exit-crossing calc(100% - clamp(50px, 100%, min(260px, 30vh))) exit-crossing 100%;
 		}
 		// Never fade something a keyboard user is on
 		section:not(#contact).is-shown:has(:focus-visible) .reveal {
